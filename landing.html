@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrimePlay Access</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0f14;
+      --panel: #151a22;
+      --panel-2: #1b2230;
+      --text: #f5f7fb;
+      --muted: #a8b1c2;
+      --line: rgba(255, 255, 255, .12);
+      --accent: #29d391;
+      --accent-2: #4aa8ff;
+      --danger: #ffce5c;
+      --shadow: 0 22px 80px rgba(0, 0, 0, .42);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(74, 168, 255, .2), transparent 34rem),
+        linear-gradient(135deg, #0c0f14 0%, #111723 42%, #0f1319 100%);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      background: rgba(12, 15, 20, .72);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061018;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(320px, .94fr);
+      gap: 28px;
+      align-items: stretch;
+      padding: 56px 0 28px;
+    }
+
+    .intro {
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(rgba(12, 15, 20, .28), rgba(12, 15, 20, .78)),
+        url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=80") center/cover;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      width: max-content;
+      max-width: 100%;
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, .36);
+      color: #dfe9f8;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 18px 0 16px;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: .95;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 650px;
+      margin: 0;
+      color: #d4dbe8;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .quick-panels {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .quick-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 196px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(27, 34, 48, .96), rgba(21, 26, 34, .92));
+      box-shadow: var(--shadow);
+    }
+
+    .quick-panel strong {
+      display: block;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .quick-panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #05130e;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 850;
+      transition: transform .18s ease, filter .18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, .09);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    section {
+      padding: 34px 0 56px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 42px);
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 480px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .game-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(21, 26, 34, .9);
+      overflow: hidden;
+      box-shadow: 0 18px 52px rgba(0, 0, 0, .26);
+    }
+
+    .poster {
+      min-height: 210px;
+      padding: 18px;
+      display: flex;
+      align-items: end;
+      background: linear-gradient(135deg, #2d3748, #111827);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .48;
+      background:
+        linear-gradient(transparent, rgba(0, 0, 0, .78)),
+        var(--art);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .poster span {
+      position: relative;
+      font-size: 40px;
+      font-weight: 950;
+      line-height: .9;
+      color: white;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, .75);
+    }
+
+    .game-card .content {
+      padding: 18px;
+    }
+
+    .game-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pill {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .content p {
+      min-height: 72px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .notice {
+      margin: 0 0 34px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 206, 92, .28);
+      border-radius: 8px;
+      background: rgba(255, 206, 92, .08);
+      color: #ffe5a3;
+      line-height: 1.55;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(4, 7, 12, .74);
+      z-index: 20;
+    }
+
+    .modal[open] {
+      display: grid;
+    }
+
+    .dialog {
+      width: min(460px, 100%);
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #111722;
+      box-shadow: var(--shadow);
+    }
+
+    .dialog h3 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    .dialog p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .game-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .intro {
+        grid-column: 1 / -1;
+      }
+
+      .quick-panels {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .hero,
+      .game-grid,
+      .quick-panels {
+        grid-template-columns: 1fr;
+      }
+
+      .intro {
+        min-height: 520px;
+        padding: 28px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="PrimePlay Access home">
+        <span class="mark">P</span>
+        <span>PrimePlay Access</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#games">Games</a>
+        <a href="#access">Access</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="shell hero">
+      <div class="intro">
+        <span class="eyebrow">Curated downloads and game access</span>
+        <h1>Premium game picks, ready in one clean hub.</h1>
+        <p class="lead">Explore four high-demand titles with a fast, professional landing page built for clear choices, strong visuals, and direct access to legitimate install sources.</p>
+        <div class="button-row">
+          <a class="btn" href="#games">Browse Games</a>
+          <a class="btn secondary" href="#access">View Access Options</a>
+        </div>
+      </div>
+
+      <div class="quick-panels" id="access">
+        <article class="quick-panel">
+          <div>
+            <strong>Games Section</strong>
+            <p>Popular action, sandbox, shooter, and quiz games arranged in a polished card layout.</p>
+          </div>
+          <a class="btn" href="#games">Open Games</a>
+        </article>
+        <article class="quick-panel">
+          <div>
+            <strong>Steam & Accounts</strong>
+            <p>Use this area for your own legal giveaways, discount links, or owned account recovery information.</p>
+          </div>
+          <a class="btn secondary" href="https://store.steampowered.com/" target="_blank" rel="noopener">Open Steam</a>
+        </article>
+      </div>
+    </div>
+
+    <section id="games">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Featured Games</h2>
+          </div>
+          <p>Each card is designed for conversion while keeping the page clean, fast, and easy to scan on mobile or desktop.</p>
+        </div>
+
+        <p class="notice">This template uses official or neutral destination links. Replace links only with pages you own or have permission to promote.</p>
+
+        <div class="game-grid">
+          <article class="game-card">
+            <div class="poster" style="--art: url('https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=900&q=80')">
+              <span>Fortnite</span>
+            </div>
+            <div class="content">
+              <h3>Fortnite</h3>
+              <div class="meta"><span class="pill">Battle Royale</span><span class="pill">Cross-play</span></div>
+              <p>Fast matches, creative islands, events, and competitive action in one of the biggest online games.</p>
+              <button class="btn install" data-title="Fortnite" data-url="https://www.fortnite.com/download">Install Now</button>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="poster" style="--art: url('https://images.unsplash.com/photo-1627856014754-2907e2355d15?auto=format&fit=crop&w=900&q=80')">
+              <span>Minecraft</span>
+            </div>
+            <div class="content">
+              <h3>Minecraft</h3>
+              <div class="meta"><span class="pill">Sandbox</span><span class="pill">Survival</span></div>
+              <p>Build, explore, craft, and survive in worlds that can be casual, creative, or deeply technical.</p>
+              <button class="btn install" data-title="Minecraft" data-url="https://www.minecraft.net/en-us/download">Install Now</button>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="poster" style="--art: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80')">
+              <span>Warzone</span>
+            </div>
+            <div class="content">
+              <h3>Call of Duty: Warzone</h3>
+              <div class="meta"><span class="pill">Shooter</span><span class="pill">Squads</span></div>
+              <p>High-intensity squad combat with large maps, tactical loadouts, and fast-paced firefights.</p>
+              <button class="btn install" data-title="Call of Duty: Warzone" data-url="https://www.callofduty.com/warzone">Install Now</button>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="poster" style="--art: url('https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=900&q=80')">
+              <span>Trivia Crack</span>
+            </div>
+            <div class="content">
+              <h3>Trivia Crack: Smart Quiz Games</h3>
+              <div class="meta"><span class="pill">Quiz</span><span class="pill">Party</span></div>
+              <p>Challenge friends and answer questions across categories built for quick, social play sessions.</p>
+              <button class="btn install" data-title="Trivia Crack" data-url="https://www.triviacrack.com/">Install Now</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="support">
+    <div class="shell">PrimePlay Access is a landing-page template for legal game discovery, promotions, and owned distribution links.</div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="dialog">
+      <h3 id="modal-title">Continue to game</h3>
+      <p id="modal-copy">You are leaving PrimePlay Access for the selected game page.</p>
+      <div class="button-row">
+        <a class="btn" id="continue-link" href="#" target="_blank" rel="noopener">Continue</a>
+        <button class="btn secondary" id="close-modal" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.querySelector("#modal");
+    const modalTitle = document.querySelector("#modal-title");
+    const modalCopy = document.querySelector("#modal-copy");
+    const continueLink = document.querySelector("#continue-link");
+    const closeModal = document.querySelector("#close-modal");
+
+    document.querySelectorAll(".install").forEach((button) => {
+      button.addEventListener("click", () => {
+        const title = button.dataset.title;
+        modalTitle.textContent = `Continue to ${title}`;
+        modalCopy.textContent = `Open the official page for ${title} in a new tab.`;
+        continueLink.href = button.dataset.url;
+        modal.setAttribute("open", "");
+      });
+    });
+
+    closeModal.addEventListener("click", () => modal.removeAttribute("open"));
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.removeAttribute("open");
+      }
+    });
+  </script>
+</body>
+</html>
